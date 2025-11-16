@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_16_150000) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_16_151000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,19 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_16_150000) do
     t.index ["triage_level"], name: "index_episodes_on_triage_level"
   end
 
+  create_table "events", force: :cascade do |t|
+    t.bigint "episode_id", null: false
+    t.integer "kind", null: false
+    t.text "description", null: false
+    t.string "performed_by", null: false
+    t.datetime "performed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["episode_id"], name: "index_events_on_episode_id"
+    t.index ["kind"], name: "index_events_on_kind"
+    t.index ["performed_at"], name: "index_events_on_performed_at"
+  end
+
   create_table "patients", force: :cascade do |t|
     t.string "first_name", null: false
     t.string "last_name", null: false
@@ -41,4 +54,5 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_16_150000) do
   end
 
   add_foreign_key "episodes", "patients"
+  add_foreign_key "events", "episodes"
 end
