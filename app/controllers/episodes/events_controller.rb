@@ -9,9 +9,9 @@ class Episodes::EventsController < ApplicationController
       # Update episode status based on event kind
       update_episode_status(@event)
       
-      redirect_to @episode, notice: "Event successfully added to timeline."
+      redirect_to @episode, notice: t('messages.created', resource: Event.model_name.human)
     else
-      redirect_to @episode, alert: "Error adding event: #{@event.errors.full_messages.join(', ')}"
+      redirect_to @episode, alert: "#{t('messages.error')}: #{@event.errors.full_messages.join(', ')}"
     end
   end
 

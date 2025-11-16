@@ -10,12 +10,14 @@ pt-BR:
     patients:
       index:
         title: "Pacientes"
+        name: "Nome"
         new_patient: "Novo Paciente"
         no_patients: "Nenhum paciente cadastrado ainda."
         register_first: "Cadastrar primeiro paciente"
         episodes_count: "Episódios"
         
       show:
+        patient_info: "Informações do Paciente"
         title: "Informações do Paciente"
         full_name: "Nome Completo"
         document: "CPF"
@@ -26,6 +28,7 @@ pt-BR:
         episodes_title: "Episódios (%{count})"
         new_episode: "Novo Episódio"
         no_episodes: "Nenhum episódio registrado ainda."
+        episodes_header: "Episódios"
         
       new:
         title: "Novo Paciente"
@@ -61,16 +64,20 @@ pt-BR:
         
       show:
         title: "Episódio #%{id}"
-        back_to_active: "Voltar para Episódios Ativos"
+        back_to_active: "Voltar para Ativos"
         patient_details: "Detalhes do Paciente"
         patient_info: "Informações do Paciente"
+        patient_info_header: "Informações do Paciente"
         episode_info: "Informações do Episódio"
+        episode_info_header: "Informações do Episódio"
         timeline_title: "Linha do Tempo - Histórico de Eventos"
+        timeline_title_short: "Linha do Tempo"
         total_events: "Total de Eventos"
         add_event: "Adicionar Evento"
         no_events: "Nenhum evento registrado ainda para este episódio."
         performed_by: "Realizado por"
         ago: "atrás"
+        name: "Nome"
         
       new:
         title: "Novo Episódio"

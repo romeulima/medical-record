@@ -13,7 +13,7 @@ class PatientsController < ApplicationController
     @patient = Patient.new(patient_params)
 
     if @patient.save
-      redirect_to @patient, notice: "Patient successfully created."
+      redirect_to @patient, notice: t('messages.created', resource: Patient.model_name.human)
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class PatientsController < ApplicationController
 
   def update
     if @patient.update(patient_params)
-      redirect_to @patient, notice: "Patient successfully updated."
+      redirect_to @patient, notice: t('messages.updated', resource: Patient.model_name.human)
     else
       render :edit, status: :unprocessable_entity
     end

@@ -16,7 +16,7 @@ class EpisodesController < ApplicationController
     @episode.admitted_at = Time.current
 
     if @episode.save
-      redirect_to @episode, notice: "Episode successfully created."
+      redirect_to @episode, notice: t('messages.created', resource: Episode.model_name.human)
     else
       render :new, status: :unprocessable_entity
     end

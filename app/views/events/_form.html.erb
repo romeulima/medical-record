@@ -1,44 +1,43 @@
 <div class="card" style="background-color: #f0f8ff; border: 2px solid #007bff;">
   <div class="card-header">
-    <h4>Add New Event to Timeline</h4>
+    <h4><%= t('views.events.form.title') %></h4>
   </div>
 
   <%= form_with model: [@episode, Event.new], url: episode_events_path(@episode) do |f| %>
     <div class="form-group">
-      <%= f.label :kind, "Event Type" %>
+      <%= f.label :kind %>
       <%= f.select :kind, 
-          Event.kinds.keys.map { |k| [k.humanize, k] },
-          { prompt: "Select event type" } %>
+          enum_options_for_select(Event, :kind),
+          { prompt: t('views.events.form.kind_prompt') } %>
       <small style="display: block; margin-top: 0.5rem; color: #6c757d;">
-        Choose the type of event you're registering
+        <%= t('views.events.form.kind_help') %>
       </small>
     </div>
 
     <div class="form-group">
-      <%= f.label :description, "Description" %>
+      <%= f.label :description %>
       <%= f.text_area :description, rows: 6, 
-          placeholder: "Ex: Patient with BP 140/90 mmHg, HR 88 bpm, Temp 36.8°C. Abdominal pain, positive Blumberg sign. Suspected acute appendicitis. Ordered complete blood count and abdominal ultrasound.",
+          placeholder: t('views.events.form.description_placeholder'),
           autofocus: true %>
       <small style="display: block; margin-top: 0.5rem; color: #6c757d;">
-        Describe what happened in detail (vital signs, observations, decisions, etc.)
+        <%= t('views.events.form.description_help') %>
       </small>
     </div>
 
     <div class="form-group">
-      <%= f.label :performed_by, "Performed by (Professional)" %>
+      <%= f.label :performed_by %>
       <%= f.text_field :performed_by, 
-          placeholder: "Ex: Dr. John Smith - License 12345 or Nurse Maria Santos - COREN 67890" %>
+          placeholder: t('views.events.form.performed_by_placeholder') %>
       <small style="display: block; margin-top: 0.5rem; color: #6c757d;">
-        Name and professional registration of who performed the action
+        <%= t('views.events.form.performed_by_help') %>
       </small>
     </div>
 
     <div class="flex gap-2">
-      <%= f.submit "Add Event", class: "btn btn-success" %>
+      <%= f.submit t('views.events.form.add_button'), class: "btn btn-success" %>
       <button type="button" class="btn btn-secondary" onclick="this.closest('.card').style.display='none'">
-        Cancel
+        <%= t('actions.cancel') %>
       </button>
     </div>
   <% end %>
 </div>
-

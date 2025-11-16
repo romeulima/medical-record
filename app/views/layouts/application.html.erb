@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Medical Record" %></title>
+    <title><%= content_for(:title) || t('app_name') %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -26,11 +26,11 @@
     <header class="main-header">
       <div class="container">
         <h1 class="logo">
-          <%= link_to "Medical Record", root_path %>
+          <%= link_to t('app_name'), root_path %>
         </h1>
         <nav class="main-nav">
-          <%= link_to "Patients", patients_path, class: "nav-link" %>
-          <%= link_to "Active Episodes", episodes_path, class: "nav-link" %>
+          <%= link_to t('navigation.patients'), patients_path, class: "nav-link" %>
+          <%= link_to t('navigation.active_episodes'), episodes_path, class: "nav-link" %>
         </nav>
       </div>
     </header>

@@ -1,18 +1,20 @@
+<% content_for :title, t('views.patients.index.title') %>
+
 <div class="flex justify-between items-center mb-3">
-  <h2>Patients</h2>
-  <%= link_to "New Patient", new_patient_path, class: "btn btn-primary" %>
+  <h2><%= t('views.patients.index.title') %></h2>
+  <%= link_to t('views.patients.index.new_patient'), new_patient_path, class: "btn btn-primary" %>
 </div>
 
 <% if @patients.any? %>
   <table>
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Document (CPF)</th>
-        <th>Birth Date</th>
-        <th>Phone</th>
-        <th>Episodes</th>
-        <th>Actions</th>
+        <th><%= Patient.human_attribute_name(:first_name) %></th>
+        <th><%= Patient.human_attribute_name(:document) %></th>
+        <th><%= Patient.human_attribute_name(:birth_date) %></th>
+        <th><%= Patient.human_attribute_name(:phone) %></th>
+        <th><%= t('views.patients.index.episodes_count') %></th>
+        <th><%= t('actions.actions') %></th>
       </tr>
     </thead>
     <tbody>
@@ -20,12 +22,12 @@
         <tr>
           <td><%= patient.first_name %> <%= patient.last_name %></td>
           <td><%= patient.document %></td>
-          <td><%= patient.birth_date.strftime("%d/%m/%Y") %></td>
+          <td><%= l(patient.birth_date) %></td>
           <td><%= patient.phone %></td>
           <td><%= patient.episodes.count %></td>
           <td>
-            <%= link_to "View", patient_path(patient), class: "btn btn-secondary" %>
-            <%= link_to "Edit", edit_patient_path(patient), class: "btn btn-secondary" %>
+            <%= link_to t('actions.view'), patient_path(patient), class: "btn btn-secondary" %>
+            <%= link_to t('actions.edit'), edit_patient_path(patient), class: "btn btn-secondary" %>
           </td>
         </tr>
       <% end %>
@@ -33,8 +35,8 @@
   </table>
 <% else %>
   <div class="card text-center">
-    <p>No patients registered yet.</p>
-    <%= link_to "Register first patient", new_patient_path, class: "btn btn-primary mt-2" %>
+    <p><%= t('views.patients.index.no_patients') %></p>
+    <%= link_to t('views.patients.index.register_first'), new_patient_path, class: "btn btn-primary mt-2" %>
   </div>
 <% end %>
 

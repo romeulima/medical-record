@@ -1,29 +1,31 @@
+<% content_for :title, t('views.episodes.show.title', id: @episode.id) %>
+
 <div class="flex justify-between items-center mb-3">
-  <h2>Episode #<%= @episode.id %></h2>
+  <h2><%= t('views.episodes.show.title', id: @episode.id) %></h2>
   <div class="flex gap-2">
-    <%= link_to "Back to Active Episodes", episodes_path, class: "btn btn-secondary" %>
-    <%= link_to "Patient Details", patient_path(@episode.patient), class: "btn btn-secondary" %>
+    <%= link_to t('views.episodes.show.back_to_active'), episodes_path, class: "btn btn-secondary" %>
+    <%= link_to t('views.episodes.show.patient_details'), patient_path(@episode.patient), class: "btn btn-secondary" %>
   </div>
 </div>
 
 <!-- Patient Info Card -->
 <div class="card">
   <div class="card-header">
-    <h3>Patient Information</h3>
+    <h3><%= t('views.episodes.show.patient_info') %></h3>
   </div>
   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
     <div>
-      <strong>Name:</strong><br>
+      <strong><%= Patient.human_attribute_name(:first_name) %>:</strong><br>
       <%= @episode.patient.first_name %> <%= @episode.patient.last_name %>
     </div>
     <div>
-      <strong>Document:</strong><br>
+      <strong><%= Patient.human_attribute_name(:document) %>:</strong><br>
       <%= @episode.patient.document %>
     </div>
     <div>
-      <strong>Birth Date:</strong><br>
-      <%= @episode.patient.birth_date.strftime("%d/%m/%Y") %>
-      (<%= (Date.today.year - @episode.patient.birth_date.year) %> years)
+      <strong><%= Patient.human_attribute_name(:birth_date) %>:</strong><br>
+      <%= l(@episode.patient.birth_date) %>
+      (<%= (Date.today.year - @episode.patient.birth_date.year) %> anos)
     </div>
   </div>
 </div>
@@ -31,48 +33,48 @@
 <!-- Episode Info Card -->
 <div class="card">
   <div class="card-header">
-    <h3>Episode Information</h3>
+    <h3><%= t('views.episodes.show.episode_info') %></h3>
   </div>
   
   <table>
     <tbody>
       <tr>
-        <th style="width: 200px;">Status</th>
+        <th style="width: 200px;"><%= Episode.human_attribute_name(:status) %></th>
         <td>
           <span style="font-size: 1.1rem; font-weight: bold; color: <%= @episode.discharged? || @episode.cancelled? ? '#6c757d' : '#28a745' %>">
-            <%= @episode.status.humanize %>
+            <%= enum_t(@episode, :status) %>
           </span>
         </td>
       </tr>
       <tr>
-        <th>Triage Level</th>
+        <th><%= Episode.human_attribute_name(:triage_level) %></th>
         <td>
           <span class="badge badge-<%= @episode.triage_level %>">
-            <%= @episode.triage_level.humanize %>
+            <%= enum_t(@episode, :triage_level) %>
           </span>
         </td>
       </tr>
       <tr>
-        <th>Chief Complaint</th>
+        <th><%= Episode.human_attribute_name(:chief_complaint) %></th>
         <td><%= @episode.chief_complaint %></td>
       </tr>
       <tr>
-        <th>Unit</th>
+        <th><%= Episode.human_attribute_name(:unit) %></th>
         <td><%= @episode.unit %></td>
       </tr>
       <tr>
-        <th>Admitted At</th>
+        <th><%= Episode.human_attribute_name(:admitted_at) %></th>
         <td>
-          <%= @episode.admitted_at.strftime("%d/%m/%Y at %H:%M") %>
+          <%= l(@episode.admitted_at, format: :long) %>
           <% if @episode.awaiting_triage? || @episode.in_care? || @episode.awaiting_exam? %>
             <span style="color: #6c757d;">
-              (<%= ((Time.current - @episode.admitted_at) / 1.hour).round %>h ago)
+              (<%= ((Time.current - @episode.admitted_at) / 1.hour).round %>h <%= t('views.episodes.show.ago') %>)
             </span>
           <% end %>
         </td>
       </tr>
       <tr>
-        <th>Total Events</th>
+        <th><%= t('views.episodes.show.total_events') %></th>
         <td><%= @events.count %></td>
       </tr>
     </tbody>
@@ -89,7 +91,7 @@
 <!-- Timeline Card -->
 <div class="card">
   <div class="card-header flex justify-between items-center">
-    <h3>Timeline - Events History (<%= @events.count %>)</h3>
+    <h3><%= t('views.episodes.show.timeline_title') %> (<%= @events.count %>)</h3>
   </div>
 
   <% if @events.any? %>
@@ -102,17 +104,17 @@
           <div class="timeline-content">
             <div class="timeline-header">
               <span class="timeline-badge badge-<%= event.kind %>">
-                <%= event.kind.humanize %>
+                <%= enum_t(event, :kind) %>
               </span>
               <span class="timeline-date">
-                <%= event.performed_at.strftime("%d/%m/%Y at %H:%M") %>
+                <%= l(event.performed_at, format: :long) %>
               </span>
             </div>
             <div class="timeline-body">
               <%= simple_format(event.description) %>
             </div>
             <div class="timeline-footer">
-              <strong>Performed by:</strong> <%= event.performed_by %>
+              <strong><%= t('views.episodes.show.performed_by') %>:</strong> <%= event.performed_by %>
             </div>
           </div>
         </div>
@@ -120,8 +122,7 @@
     </div>
   <% else %>
     <p class="text-center" style="padding: 2rem; color: #6c757d;">
-      No events registered yet for this episode.
+      <%= t('views.episodes.show.no_events') %>
     </p>
   <% end %>
 </div>
-
