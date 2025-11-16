@@ -1,0 +1,67 @@
+pt-BR:
+  # Textos gerais da aplicação
+  app_name: "Prontuário Médico"
+  
+  # Ações comuns
+  actions:
+    new: "Novo"
+    create: "Criar"
+    edit: "Editar"
+    update: "Atualizar"
+    delete: "Apagar"
+    save: "Salvar"
+    cancel: "Cancelar"
+    back: "Voltar"
+    view: "Ver"
+    show: "Exibir"
+    search: "Buscar"
+    filter: "Filtrar"
+    add: "Adicionar"
+    actions: "Ações"
+  
+  # Navegação
+  navigation:
+    patients: "Pacientes"
+    active_episodes: "Episódios Ativos"
+  
+  # Mensagens de sucesso
+  messages:
+    created: "%{resource} criado com sucesso."
+    updated: "%{resource} atualizado com sucesso."
+    deleted: "%{resource} removido com sucesso."
+    
+  # Validações
+  errors:
+    prohibited: "%{count} erro impediu que este %{model} fosse salvo:"
+    prohibited_plural: "%{count} erros impediram que este %{model} fosse salvo:"
+    
+  # Helpers de data/hora
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d/%m"
+      long: "%d de %B de %Y"
+    
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d/%m %H:%M"
+      long: "%d de %B de %Y às %H:%M"
+      
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: "aproximadamente 1 hora"
+        other: "aproximadamente %{count} horas"
+      about_x_months:
+        one: "aproximadamente 1 mês"
+        other: "aproximadamente %{count} meses"
+      about_x_years:
+        one: "aproximadamente 1 ano"
+        other: "aproximadamente %{count} anos"
+      x_hours:
+        one: "1 hora"
+        other: "%{count} horas"
+      x_minutes:
+        one: "1 minuto"
+        other: "%{count} minutos"

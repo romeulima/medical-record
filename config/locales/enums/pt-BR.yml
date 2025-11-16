@@ -1,0 +1,26 @@
+pt-BR:
+  enums:
+    episode:
+      triage_level:
+        red: "Vermelho (Emergência)"
+        orange: "Laranja (Muito Urgente)"
+        yellow: "Amarelo (Urgente)"
+        green: "Verde (Pouco Urgente)"
+        blue: "Azul (Não Urgente)"
+        
+      status:
+        awaiting_triage: "Aguardando Triagem"
+        in_care: "Em Atendimento"
+        awaiting_exam: "Aguardando Exame"
+        discharged: "Alta"
+        cancelled: "Cancelado"
+        
+    event:
+      kind:
+        triage: "Triagem"
+        medical_consultation: "Consulta Médica"
+        exam_request: "Solicitação de Exame"
+        exam_result: "Resultado de Exame"
+        evolution: "Evolução"
+        discharge: "Alta"
+        transfer: "Transferência"

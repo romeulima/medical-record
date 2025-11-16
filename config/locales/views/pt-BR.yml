@@ -1,0 +1,99 @@
+pt-BR:
+  views:
+    pagination:
+      first: "&laquo; Primeira"
+      last: "Última &raquo;"
+      previous: "&lsaquo; Anterior"
+      next: "Próxima &rsaquo;"
+      truncate: "&hellip;"
+      
+    patients:
+      index:
+        title: "Pacientes"
+        new_patient: "Novo Paciente"
+        no_patients: "Nenhum paciente cadastrado ainda."
+        register_first: "Cadastrar primeiro paciente"
+        episodes_count: "Episódios"
+        
+      show:
+        title: "Informações do Paciente"
+        full_name: "Nome Completo"
+        document: "CPF"
+        birth_date: "Data de Nascimento"
+        years_old: "anos"
+        phone: "Telefone"
+        registered_at: "Cadastrado em"
+        episodes_title: "Episódios (%{count})"
+        new_episode: "Novo Episódio"
+        no_episodes: "Nenhum episódio registrado ainda."
+        
+      new:
+        title: "Novo Paciente"
+        
+      edit:
+        title: "Editar Paciente"
+        
+      form:
+        first_name_placeholder: "João"
+        last_name_placeholder: "Silva"
+        document_placeholder: "12345678900"
+        phone_placeholder: "(11) 98765-4321"
+        
+    episodes:
+      index:
+        title: "Episódios Ativos - Painel do Pronto-Socorro"
+        total_active: "Total de ativos"
+        no_episodes: "✓ Nenhum episódio ativo"
+        all_discharged: "Todos os pacientes tiveram alta ou foram cancelados."
+        triage_red: "Vermelho (Emergência)"
+        triage_orange: "Laranja (Muito Urgente)"
+        triage_yellow: "Amarelo (Urgente)"
+        triage_green: "Verde (Pouco Urgente)"
+        triage_blue: "Azul (Não Urgente)"
+        patient: "Paciente"
+        triage: "Triagem"
+        status: "Status"
+        chief_complaint: "Queixa Principal"
+        unit: "Unidade"
+        admitted_at: "Entrada"
+        waiting_time: "Tempo de Espera"
+        actions: "Ações"
+        
+      show:
+        title: "Episódio #%{id}"
+        back_to_active: "Voltar para Episódios Ativos"
+        patient_details: "Detalhes do Paciente"
+        patient_info: "Informações do Paciente"
+        episode_info: "Informações do Episódio"
+        timeline_title: "Linha do Tempo - Histórico de Eventos"
+        total_events: "Total de Eventos"
+        add_event: "Adicionar Evento"
+        no_events: "Nenhum evento registrado ainda para este episódio."
+        performed_by: "Realizado por"
+        ago: "atrás"
+        
+      new:
+        title: "Novo Episódio"
+        patient_label: "Paciente"
+        chief_complaint_label: "Queixa Principal (Motivo da visita)"
+        chief_complaint_placeholder: "Ex: Dor abdominal intensa há 6 horas, febre e vômitos"
+        triage_level_label: "Nível de Triagem (Classificação de Risco)"
+        triage_level_prompt: "Selecione o nível de risco"
+        triage_help: "Vermelho (Emergência) | Laranja (Muito Urgente) | Amarelo (Urgente) | Verde (Pouco Urgente) | Azul (Não Urgente)"
+        unit_label: "Unidade"
+        unit_placeholder: "Ex: Pronto-socorro Adulto, PS Infantil"
+        create_button: "Criar Episódio"
+        
+    events:
+      form:
+        title: "Adicionar Novo Evento à Linha do Tempo"
+        kind_label: "Tipo de Evento"
+        kind_prompt: "Selecione o tipo de evento"
+        kind_help: "Escolha o tipo de evento que você está registrando"
+        description_label: "Descrição"
+        description_placeholder: "Ex: Paciente com PA 140/90 mmHg, FC 88 bpm, Tax 36.8°C. Dor abdominal, sinal de Blumberg positivo. Suspeita de apendicite aguda. Solicitado hemograma completo e USG de abdome."
+        description_help: "Descreva detalhadamente o que aconteceu (sinais vitais, observações, decisões, etc.)"
+        performed_by_label: "Realizado por (Profissional)"
+        performed_by_placeholder: "Ex: Dr. João Silva - CRM 12345 ou Enf. Maria Santos - COREN 67890"
+        performed_by_help: "Nome e registro profissional de quem realizou a ação"
+        add_button: "Adicionar Evento"

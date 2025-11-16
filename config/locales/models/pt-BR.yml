@@ -1,0 +1,90 @@
+pt-BR:
+  activerecord:
+    models:
+      patient:
+        one: "Paciente"
+        other: "Pacientes"
+      episode:
+        one: "Episódio"
+        other: "Episódios"
+      event:
+        one: "Evento"
+        other: "Eventos"
+    
+    attributes:
+      patient:
+        first_name: "Nome"
+        last_name: "Sobrenome"
+        document: "CPF"
+        birth_date: "Data de Nascimento"
+        phone: "Telefone"
+        created_at: "Cadastrado em"
+        updated_at: "Atualizado em"
+      
+      episode:
+        chief_complaint: "Queixa Principal"
+        triage_level: "Nível de Triagem"
+        unit: "Unidade"
+        status: "Status"
+        admitted_at: "Data/Hora de Entrada"
+        created_at: "Criado em"
+        updated_at: "Atualizado em"
+        
+      event:
+        kind: "Tipo de Evento"
+        description: "Descrição"
+        performed_by: "Realizado por"
+        performed_at: "Data/Hora"
+        created_at: "Criado em"
+        updated_at: "Atualizado em"
+    
+    errors:
+      messages:
+        blank: "não pode ficar em branco"
+        taken: "já está em uso"
+        invalid: "é inválido"
+        too_short: "é muito curto (mínimo: %{count} caracteres)"
+        too_long: "é muito longo (máximo: %{count} caracteres)"
+        inclusion: "não está incluído na lista"
+        exclusion: "não está disponível"
+        
+      models:
+        patient:
+          attributes:
+            document:
+              taken: "já está cadastrado no sistema"
+              blank: "é obrigatório"
+            first_name:
+              blank: "é obrigatório"
+            last_name:
+              blank: "é obrigatório"
+            birth_date:
+              blank: "é obrigatória"
+            phone:
+              blank: "é obrigatório"
+              
+        episode:
+          attributes:
+            chief_complaint:
+              blank: "é obrigatória"
+            triage_level:
+              blank: "é obrigatório"
+              inclusion: "não é um nível válido"
+            unit:
+              blank: "é obrigatória"
+            status:
+              blank: "é obrigatório"
+            admitted_at:
+              blank: "é obrigatória"
+              
+        event:
+          attributes:
+            kind:
+              blank: "é obrigatório"
+              inclusion: "não é um tipo válido"
+            description:
+              blank: "é obrigatória"
+            performed_by:
+              blank: "é obrigatório"
+            performed_at:
+              blank: "é obrigatória"
