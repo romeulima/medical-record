@@ -29,6 +29,7 @@ pt-BR:
     created: "%{resource} criado com sucesso."
     updated: "%{resource} atualizado com sucesso."
     deleted: "%{resource} removido com sucesso."
+    error: "Erro"
     
   # Validações
   errors:
