@@ -10,9 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_16_145352) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_16_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "episodes", force: :cascade do |t|
+    t.bigint "patient_id", null: false
+    t.text "chief_complaint", null: false
+    t.integer "triage_level", null: false
+    t.string "unit", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "admitted_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admitted_at"], name: "index_episodes_on_admitted_at"
+    t.index ["patient_id"], name: "index_episodes_on_patient_id"
+    t.index ["status"], name: "index_episodes_on_status"
+    t.index ["triage_level"], name: "index_episodes_on_triage_level"
+  end
 
   create_table "patients", force: :cascade do |t|
     t.string "first_name", null: false
@@ -24,4 +39,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_16_145352) do
     t.datetime "updated_at", null: false
     t.index ["document"], name: "index_patients_on_document", unique: true
   end
+
+  add_foreign_key "episodes", "patients"
 end
