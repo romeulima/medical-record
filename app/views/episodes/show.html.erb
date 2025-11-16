@@ -1,0 +1,127 @@
+<div class="flex justify-between items-center mb-3">
+  <h2>Episode #<%= @episode.id %></h2>
+  <div class="flex gap-2">
+    <%= link_to "Back to Active Episodes", episodes_path, class: "btn btn-secondary" %>
+    <%= link_to "Patient Details", patient_path(@episode.patient), class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<!-- Patient Info Card -->
+<div class="card">
+  <div class="card-header">
+    <h3>Patient Information</h3>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+    <div>
+      <strong>Name:</strong><br>
+      <%= @episode.patient.first_name %> <%= @episode.patient.last_name %>
+    </div>
+    <div>
+      <strong>Document:</strong><br>
+      <%= @episode.patient.document %>
+    </div>
+    <div>
+      <strong>Birth Date:</strong><br>
+      <%= @episode.patient.birth_date.strftime("%d/%m/%Y") %>
+      (<%= (Date.today.year - @episode.patient.birth_date.year) %> years)
+    </div>
+  </div>
+</div>
+
+<!-- Episode Info Card -->
+<div class="card">
+  <div class="card-header">
+    <h3>Episode Information</h3>
+  </div>
+  
+  <table>
+    <tbody>
+      <tr>
+        <th style="width: 200px;">Status</th>
+        <td>
+          <span style="font-size: 1.1rem; font-weight: bold; color: <%= @episode.discharged? || @episode.cancelled? ? '#6c757d' : '#28a745' %>">
+            <%= @episode.status.humanize %>
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <th>Triage Level</th>
+        <td>
+          <span class="badge badge-<%= @episode.triage_level %>">
+            <%= @episode.triage_level.humanize %>
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <th>Chief Complaint</th>
+        <td><%= @episode.chief_complaint %></td>
+      </tr>
+      <tr>
+        <th>Unit</th>
+        <td><%= @episode.unit %></td>
+      </tr>
+      <tr>
+        <th>Admitted At</th>
+        <td>
+          <%= @episode.admitted_at.strftime("%d/%m/%Y at %H:%M") %>
+          <% if @episode.awaiting_triage? || @episode.in_care? || @episode.awaiting_exam? %>
+            <span style="color: #6c757d;">
+              (<%= ((Time.current - @episode.admitted_at) / 1.hour).round %>h ago)
+            </span>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <th>Total Events</th>
+        <td><%= @events.count %></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Add Event Form (only for active episodes) -->
+<% if @episode.awaiting_triage? || @episode.in_care? || @episode.awaiting_exam? %>
+  <div id="event-form">
+    <%= render "events/form" %>
+  </div>
+<% end %>
+
+<!-- Timeline Card -->
+<div class="card">
+  <div class="card-header flex justify-between items-center">
+    <h3>Timeline - Events History (<%= @events.count %>)</h3>
+  </div>
+
+  <% if @events.any? %>
+    <div class="timeline">
+      <% @events.each_with_index do |event, index| %>
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="timeline-number"><%= index + 1 %></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-badge badge-<%= event.kind %>">
+                <%= event.kind.humanize %>
+              </span>
+              <span class="timeline-date">
+                <%= event.performed_at.strftime("%d/%m/%Y at %H:%M") %>
+              </span>
+            </div>
+            <div class="timeline-body">
+              <%= simple_format(event.description) %>
+            </div>
+            <div class="timeline-footer">
+              <strong>Performed by:</strong> <%= event.performed_by %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-center" style="padding: 2rem; color: #6c757d;">
+      No events registered yet for this episode.
+    </p>
+  <% end %>
+</div>
+

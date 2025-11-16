@@ -40,7 +40,7 @@
 <div class="card">
   <div class="card-header flex justify-between items-center">
     <h3>Episodes (<%= @episodes.count %>)</h3>
-    <%= link_to "New Episode", "#", class: "btn btn-primary" %>
+    <%= link_to "New Episode", new_patient_episode_path(@patient), class: "btn btn-primary" %>
   </div>
 
   <% if @episodes.any? %>
@@ -68,7 +68,7 @@
             <td><%= episode.status.humanize %></td>
             <td><%= episode.unit %></td>
             <td>
-              <%= link_to "View", "#", class: "btn btn-secondary" %>
+              <%= link_to "View", episode_path(episode), class: "btn btn-secondary" %>
             </td>
           </tr>
         <% end %>

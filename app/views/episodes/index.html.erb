@@ -1,0 +1,99 @@
+<div class="flex justify-between items-center mb-3">
+  <h2>Active Episodes - Emergency Department Dashboard</h2>
+  <div style="font-size: 0.9rem; color: #6c757d;">
+    Total active: <strong><%= @episodes.count %></strong>
+  </div>
+</div>
+
+<% if @episodes.any? %>
+  <div style="margin-bottom: 1.5rem;">
+    <div class="flex gap-2">
+      <div class="card" style="flex: 1; padding: 1rem; text-align: center;">
+        <div style="font-size: 2rem; font-weight: bold; color: #dc3545;">
+          <%= @episodes.red.count %>
+        </div>
+        <div style="color: #6c757d;">Red (Emergency)</div>
+      </div>
+      <div class="card" style="flex: 1; padding: 1rem; text-align: center;">
+        <div style="font-size: 2rem; font-weight: bold; color: #fd7e14;">
+          <%= @episodes.orange.count %>
+        </div>
+        <div style="color: #6c757d;">Orange (Very Urgent)</div>
+      </div>
+      <div class="card" style="flex: 1; padding: 1rem; text-align: center;">
+        <div style="font-size: 2rem; font-weight: bold; color: #ffc107;">
+          <%= @episodes.yellow.count %>
+        </div>
+        <div style="color: #6c757d;">Yellow (Urgent)</div>
+      </div>
+      <div class="card" style="flex: 1; padding: 1rem; text-align: center;">
+        <div style="font-size: 2rem; font-weight: bold; color: #28a745;">
+          <%= @episodes.green.count %>
+        </div>
+        <div style="color: #6c757d;">Green (Less Urgent)</div>
+      </div>
+      <div class="card" style="flex: 1; padding: 1rem; text-align: center;">
+        <div style="font-size: 2rem; font-weight: bold; color: #007bff;">
+          <%= @episodes.blue.count %>
+        </div>
+        <div style="color: #6c757d;">Blue (Non-Urgent)</div>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Triage</th>
+        <th>Status</th>
+        <th>Chief Complaint</th>
+        <th>Unit</th>
+        <th>Admitted At</th>
+        <th>Waiting Time</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @episodes.each do |episode| %>
+        <tr>
+          <td>
+            <%= link_to patient_path(episode.patient) do %>
+              <%= episode.patient.first_name %> <%= episode.patient.last_name %>
+            <% end %>
+            <br>
+            <small style="color: #6c757d;"><%= episode.patient.document %></small>
+          </td>
+          <td>
+            <span class="badge badge-<%= episode.triage_level %>">
+              <%= episode.triage_level.humanize %>
+            </span>
+          </td>
+          <td>
+            <span style="font-weight: 500;">
+              <%= episode.status.humanize %>
+            </span>
+          </td>
+          <td><%= episode.chief_complaint.truncate(60) %></td>
+          <td><%= episode.unit %></td>
+          <td><%= episode.admitted_at.strftime("%d/%m/%Y %H:%M") %></td>
+          <td>
+            <% waiting_time = ((Time.current - episode.admitted_at) / 1.hour).round %>
+            <span style="<%= 'color: #dc3545; font-weight: bold;' if waiting_time > 4 %>">
+              <%= waiting_time %>h
+            </span>
+          </td>
+          <td>
+            <%= link_to "View", episode_path(episode), class: "btn btn-primary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="card text-center">
+    <h3 style="color: #28a745;">✓ No active episodes</h3>
+    <p style="color: #6c757d;">All patients have been discharged or cancelled.</p>
+  </div>
+<% end %>
+

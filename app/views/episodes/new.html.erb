@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="card-header">
+    <h2>New Episode</h2>
+    <p>Patient: <strong><%= @patient.first_name %> <%= @patient.last_name %></strong> - <%= @patient.document %></p>
+  </div>
+
+  <%= form_with model: @episode, url: patient_episodes_path(@patient) do |f| %>
+    <% if @episode.errors.any? %>
+      <div class="error-messages">
+        <h3><%= pluralize(@episode.errors.count, "error") %> prohibited this episode from being saved:</h3>
+        <ul>
+          <% @episode.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :chief_complaint, "Chief Complaint (Reason for visit)" %>
+      <%= f.text_area :chief_complaint, rows: 4, placeholder: "Ex: Severe abdominal pain for 6 hours, fever and vomiting", autofocus: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :triage_level, "Triage Level (Risk Classification)" %>
+      <%= f.select :triage_level, 
+          Episode.triage_levels.keys.map { |k| [k.humanize, k] },
+          { prompt: "Select risk level" },
+          { class: "form-select" } %>
+      <small style="display: block; margin-top: 0.5rem; color: #6c757d;">
+        Red (Emergency) | Orange (Very Urgent) | Yellow (Urgent) | Green (Less Urgent) | Blue (Non-Urgent)
+      </small>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :unit, "Unit" %>
+      <%= f.text_field :unit, placeholder: "Ex: Adult Emergency Room, Pediatric ER" %>
+    </div>
+
+    <div class="flex gap-2">
+      <%= f.submit "Create Episode", class: "btn btn-success" %>
+      <%= link_to "Cancel", patient_path(@patient), class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
