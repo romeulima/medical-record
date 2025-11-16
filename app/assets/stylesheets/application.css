@@ -305,3 +305,114 @@ select:focus {
   background-color: #007bff;
   color: white;
 }
+
+/* Event kind badges */
+.badge-triage {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.badge-medical_consultation {
+  background-color: #6f42c1;
+  color: white;
+}
+
+.badge-exam_request {
+  background-color: #fd7e14;
+  color: white;
+}
+
+.badge-exam_result {
+  background-color: #20c997;
+  color: white;
+}
+
+.badge-evolution {
+  background-color: #6c757d;
+  color: white;
+}
+
+.badge-discharge {
+  background-color: #28a745;
+  color: white;
+}
+
+.badge-transfer {
+  background-color: #007bff;
+  color: white;
+}
+
+/* === TIMELINE === */
+.timeline {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: -32px;
+  width: 2px;
+  background-color: #dee2e6;
+}
+
+.timeline-marker {
+  flex-shrink: 0;
+}
+
+.timeline-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-content {
+  flex: 1;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #dee2e6;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.timeline-date {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.timeline-body {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #495057;
+}
+
+.timeline-footer {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
