@@ -1,4 +1,4 @@
-class EventsController < ApplicationController
+class Episodes::EventsController < ApplicationController
   before_action :set_episode
 
   def create
@@ -36,4 +36,3 @@ class EventsController < ApplicationController
     end
   end
 end
-

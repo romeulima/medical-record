@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   end
   
   resources :episodes, only: [:index, :show] do
-    resources :events, only: [:create]
+    scope module: :episodes do
+      resources :events, only: [:create]
+    end
   end
 end
