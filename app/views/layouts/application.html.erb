@@ -23,6 +23,30 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="main-header">
+      <div class="container">
+        <h1 class="logo">
+          <%= link_to "Medical Record", root_path %>
+        </h1>
+        <nav class="main-nav">
+          <%= link_to "Patients", patients_path, class: "nav-link" %>
+          <%= link_to "Active Episodes", "#", class: "nav-link" %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <% if notice %>
+          <div class="alert alert-success"><%= notice %></div>
+        <% end %>
+        
+        <% if alert %>
+          <div class="alert alert-error"><%= alert %></div>
+        <% end %>
+
+        <%= yield %>
+      </div>
+    </main>
   </body>
 </html>
