@@ -68,11 +68,7 @@ Sistema de prontuário eletrônico para automatizar processos em pronto-socorro.
 #### 5. 🔍 Sistema de Busca
 - **Busca inteligente** em episódios ativos
 - Filtro por:
-  - Nome do paciente (primeiro ou sobrenome)
   - CPF
-  - Queixa principal
-- **Case-insensitive** (não diferencia maiúsculas/minúsculas)
-- Busca parcial (encontra qualquer parte do texto)
 - Contador de resultados
 - Botão "Limpar" para voltar à visualização completa
 
