@@ -27,6 +27,8 @@ class Episodes::EventsController < ApplicationController
 
   def update_episode_status(event)
     case event.kind.to_sym
+    when :triage
+      @episode.in_care! if @episode.awaiting_triage?
     when :medical_consultation
       @episode.in_care! if @episode.awaiting_triage?
     when :exam_request
