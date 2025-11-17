@@ -2,7 +2,16 @@ class EpisodesController < ApplicationController
   before_action :set_episode, only: [:show]
 
   def index
-    @episodes = Episode.active.includes(:patient).order(admitted_at: :desc)
+    @episodes = Episode.active.includes(:patient)
+    
+    if params[:search].present?
+      @episodes = @episodes.joins(:patient).where(
+        "patients.document = :search",
+        search: params[:search]
+      )
+    end
+    
+    @episodes = @episodes.order(admitted_at: :desc)
   end
 
   def new

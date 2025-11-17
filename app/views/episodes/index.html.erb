@@ -7,6 +7,28 @@
   </div>
 </div>
 
+<!-- Search Bar -->
+<div class="card" style="margin-bottom: 1.5rem;">
+  <%= form_with url: episodes_path, method: :get, local: true do |f| %>
+    <div style="display: flex; gap: 0.5rem;">
+      <%= f.text_field :search, 
+          value: params[:search],
+          placeholder: t('views.episodes.index.search_placeholder'),
+          style: "flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;",
+          autofocus: params[:search].present? %>
+      <%= f.submit t('views.episodes.index.search_button'), class: "btn btn-primary" %>
+      <% if params[:search].present? %>
+        <%= link_to t('views.episodes.index.clear_search'), episodes_path, class: "btn btn-secondary" %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if params[:search].present? %>
+    <div style="margin-top: 0.75rem; color: #6c757d; font-size: 0.9rem;">
+      <%= t('views.episodes.index.search_results', term: params[:search], count: @episodes.count) %>
+    </div>
+  <% end %>
+</div>
+
 <% if @episodes.any? %>
   <div style="margin-bottom: 1.5rem;">
     <div class="flex gap-2">
